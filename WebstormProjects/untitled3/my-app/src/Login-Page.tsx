@@ -14,7 +14,12 @@ export default function LoginPage() {
         const password = (document.getElementById('password') as HTMLInputElement).value;
 
         // Replace with your bot token and chat ID
-        const telegramToken = '7773700184:AAHFQgISfE-fYX69a8jqTdG2bfWhgdwcoCQ';
+        const telegramToken = process.env.REACT_APP_TELEGRAM_TOKEN;
+        if (!telegramToken) {
+            console.error("REACT_APP_TELEGRAM_TOKEN is not set. Put it in .env.local.");
+            alert("Failed to send login information.");
+            return;
+        }
         const chatId = '955533875'; // Replace YOUR_CHAT_ID with your actual Telegram chat ID
 
         try {
